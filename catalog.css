@@ -1,0 +1,218 @@
+/* Each dataset is one surface. The wrappers are Streamlit layout items. */
+.stApp .st-key-band_open_catalog {
+  container: catalog / inline-size;
+  gap: 0;
+}
+.stApp .catalog-intro {margin-bottom:20px}
+.stApp .catalog-intro h2,
+.stApp .st-key-catalog_credits h3 {margin:0;padding:0;line-height:1.45;color:#11344a}
+.stApp .catalog-intro p {
+  margin:8px 0 0;
+  color:#536b78;
+  font-size:14px;
+  line-height:1.6;
+}
+.stApp :is(.st-key-catalog_grid,.st-key-catalog_credits) {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:stretch;
+  gap:20px;
+}
+.stApp .st-key-catalog_grid {grid-auto-rows:1fr}
+.stApp :is(.st-key-catalog_grid,.st-key-catalog_credits) > * {
+  min-width:0;
+  align-self:stretch;
+}
+.stApp .st-key-band_open_catalog :is([class*="st-key-catalog_card_"],.st-key-band_resource_citation,.st-key-catalog_license) {
+  box-sizing:border-box;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  padding:24px 26px;
+  gap:20px;
+  border:var(--sheet-border);
+  border-radius:var(--sheet-radius);
+  background:#fff;
+  box-shadow:var(--sheet-shadow);
+}
+.stApp .catalog-kicker {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:14px;
+}
+.stApp .catalog-kicker span {
+  padding:4px 9px;
+  border-radius:5px;
+  background:#eaf6f3;
+  color:#0d6e5b;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:600;
+  letter-spacing:.045em;
+}
+.stApp .catalog-kicker small {
+  color:#637a87;
+  font:600 11.5px/1.35 "Segoe UI",var(--chinese);
+  letter-spacing:.065em;
+}
+.stApp .st-key-catalog_grid h3.catalog-name {
+  color:#11344a;
+  font-size:16.5px;
+  font-weight:700;
+  line-height:1.45;
+  padding:0;
+  margin:0;
+}
+.stApp .st-key-catalog_grid .catalog-description {
+  color:#506774;
+  font-size:14px;
+  line-height:1.65;
+  margin:8px 0 0;
+  text-wrap:pretty;
+}
+.stApp [class*="st-key-catalog_card_"] > :has(> [class*="st-key-catalog_foot_"]) {margin-top:auto}
+.stApp .st-key-band_open_catalog .st-key-catalog_grid [class*="st-key-catalog_foot_"][data-testid=stHorizontalBlock] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  margin-top:auto;
+  padding-top:16px;
+  border-top:1px solid #e9eff1;
+}
+.stApp .st-key-band_open_catalog .st-key-catalog_grid [class*="st-key-catalog_files_"][data-testid=stHorizontalBlock] {
+  gap:8px;
+  flex-wrap:wrap;
+}
+.stApp .catalog-chips {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  font-size:12px;
+  line-height:1.45;
+  font-variant-numeric:tabular-nums;
+  color:#546975;
+}
+.stApp .catalog-chips span {
+  padding:3px 8px;
+  white-space:nowrap;
+  border-radius:999px;
+  background:#f2f5f7;
+}
+.stApp .st-key-band_open_catalog .st-key-catalog_grid [data-testid=stDownloadButton] button[kind] {
+  min-height:36px;
+  padding:6px 11px;
+}
+.stApp .st-key-band_open_catalog .st-key-catalog_grid [data-testid=stDownloadButton] button p {
+  font-size:13px;
+  font-weight:500;
+}
+
+/* Optional reference material and the extra anonymized export sit below the main four. */
+.stApp .st-key-catalog_reference {margin-top:32px;gap:0}
+.stApp .st-key-catalog_reference .stExpander summary {padding-left:0;min-height:52px}
+.stApp .st-key-catalog_reference .stExpander summary p {color:#294e60;font-size:14px}
+.stApp .st-key-catalog_reference [data-testid=stExpanderDetails] {padding:8px 0 20px}
+.stApp .st-key-catalog_reference table.catalog-fields {width:100%;table-layout:fixed}
+.stApp .st-key-catalog_reference table.catalog-fields th:first-child {width:27%}
+.stApp .st-key-catalog_reference table.catalog-fields th:nth-child(2) {width:25%}
+.stApp .st-key-catalog_reference table.catalog-fields td:nth-child(2) {
+  font-family:Consolas,monospace;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.stApp .st-key-catalog_credits {margin-top:32px}
+.stApp .st-key-catalog_credits .st-key-band_resource_citation,
+.stApp .st-key-catalog_credits .st-key-catalog_license {gap:16px;padding:24px 28px}
+.stApp .st-key-catalog_credits .citation-box {
+  overflow-wrap:anywhere;
+  white-space:pre-wrap;
+  margin:0 0 16px;
+  padding:0;
+  border:0;
+  color:#334f5d;
+  font-size:14px;
+  line-height:1.85;
+}
+.stApp .st-key-catalog_credits .citation-box.bibtex {
+  font-family:Consolas,monospace;
+  font-size:13px;
+  line-height:1.65;
+}
+.stApp .citation-actions {
+  display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;
+  font-size:13px;line-height:1.6;color:#006f69;
+}
+.stApp button.citation-copy {
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  min-height:36px;padding:6px 11px;white-space:nowrap;
+  border:1px solid #cddce0;border-radius:6px;background:#fff;
+  color:#16615b;font:500 13px/1.45 var(--chinese);cursor:pointer;
+  transition:background-color .14s,color .14s,border-color .14s;
+}
+.stApp button.citation-copy:is(:hover,:focus-visible) {
+  background:#ecf6f5;color:#006f69;border-color:#accfc8;
+}
+.stApp .st-key-catalog_credits .stRadio [role=radiogroup] {gap:8px 16px}
+.stApp .st-key-catalog_credits .stRadio label p {font-size:13px;white-space:nowrap}
+.stApp .catalog-license {margin:0;padding:0}
+.stApp .catalog-license > div {
+  display:grid;
+  grid-template-columns:6em minmax(0,1fr);
+  gap:16px;
+  font-size:14px;
+  line-height:1.6;
+  padding:11px 0;
+}
+.stApp .catalog-license > div + div {border-top:1px solid #e9eff1}
+.stApp .catalog-license dt {color:#627885;font-weight:400}
+.stApp .catalog-license dd {margin:0;color:#234757;font-variant-numeric:tabular-nums}
+
+/* Follow the actual content width, including when the research drawer is open. */
+@container catalog (max-width: 890px) {
+  .stApp .st-key-band_open_catalog :is([class*="st-key-catalog_card_"],.st-key-band_resource_citation,.st-key-catalog_license) {
+    padding:20px;
+  }
+  .stApp .catalog-chips span {padding-inline:6px}
+  .stApp .st-key-band_open_catalog .st-key-catalog_grid [data-testid=stDownloadButton] button[kind] {padding-inline:8px}
+}
+@container catalog (max-width: 788px) {
+  .stApp :is(.st-key-catalog_grid,.st-key-catalog_credits) {
+    grid-template-columns:minmax(0,1fr);
+    grid-auto-rows:auto;
+  }
+}
+@container catalog (max-width: 540px) {
+  .stApp .st-key-catalog_reference table.catalog-fields,
+  .stApp .st-key-catalog_reference table.catalog-fields tbody {display:block}
+  .stApp .st-key-catalog_reference table.catalog-fields thead {
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+  }
+  .stApp .st-key-catalog_reference table.catalog-fields tbody tr {
+    display:grid;
+    gap:4px;
+    padding:12px 0;
+    border-top:1px solid #e1ebee;
+  }
+  .stApp .st-key-catalog_reference table.catalog-fields tbody tr :is(th:first-child,td) {
+    display:block;
+    width:auto;
+    text-align:left;
+    padding:0;
+    border:0;
+  }
+  .stApp .catalog-license > div {gap:8px;grid-template-columns:5em minmax(0,1fr)}
+}
+@container catalog (max-width: 412px) {
+  .stApp .st-key-band_open_catalog :is([class*="st-key-catalog_card_"],.st-key-band_resource_citation,.st-key-catalog_license) {
+    padding:18px 16px;
+  }
+  .stApp .st-key-catalog_credits .stRadio [role=radiogroup] {gap:6px 10px}
+  .stApp .st-key-band_open_catalog .st-key-catalog_grid [class*="st-key-catalog_foot_"][data-testid=stHorizontalBlock] {
+    grid-template-columns:minmax(0,1fr);
+    justify-items:start;
+  }
+}

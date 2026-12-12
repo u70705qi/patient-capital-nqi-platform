@@ -1,0 +1,15 @@
+#case-history{container-type:inline-size;font:14px/1.65 "Segoe UI","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:#28495b;font-variant-numeric:tabular-nums}
+.cap,.legend,.read{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}
+.cap{font-size:13px;color:#536b7b;padding:8px 0 20px}
+.axis{width:100%;touch-action:pan-y;cursor:crosshair;outline-offset:2px}
+.axis:focus-visible{outline:2px solid teal}
+.axis svg{display:block;overflow:visible}
+.read{justify-content:flex-start;flex-wrap:nowrap;gap:12px;font-size:14px;padding:16px 0 8px;font-weight:500}
+.year{white-space:nowrap;color:#0d6e5b}
+.legend{color:#596e7d;font-size:12.5px}
+.others:before{content:"";display:inline-block;width:17px;vertical-align:middle;border-top:1.5px solid #afc4cc;margin-right:7px}
+@container(max-width:480px){
+  .cap{padding:8px 0 12px;font-size:12px}
+  .read{font-size:13px;gap:8px}
+  .legend{font-size:12px}
+}

@@ -1,5 +1,5 @@
-# Streamlit Community Cloud 轻量部署依赖（1GB 内存友好）
-streamlit>=1.50.0
+# Streamlit Community Cloud 轻量部署依赖（1GB 内存友好，无本地权重自动降级）
+streamlit>=1.59.2
 pandas>=2.2.0
 numpy>=1.26.0
 plotly>=5.22.0

@@ -1,0 +1,166 @@
+/* Keep the introduction on the page canvas and the single chart on paper. */
+.stApp .st-key-route_0 {gap:var(--section-gap)}
+.stApp .st-key-research_home {
+  padding:0;
+  container-type:inline-size;
+}
+.stApp .st-key-research_home .st-key-home_text {
+  padding:20px clamp(32px,4vw,60px) 0 0;
+}
+.stApp .st-key-route_0 .st-key-home_text h1.research-question {
+  color:#0f2a36;
+  margin-bottom:16px!important;
+}
+.stApp .st-key-home_text .plain-question {
+  margin:0 0 12px;
+  line-height:1.68;
+  max-width:24em;
+  color:#173e4d;
+}
+.stApp .st-key-home_text .investigation {
+  margin:0;
+  font-size:clamp(15px,1.3vw,16.5px);
+  line-height:1.88;
+  color:#455f6c;
+  text-wrap:pretty;
+}
+.stApp .st-key-home_actions[data-testid=stHorizontalBlock] {
+  gap:12px;
+  margin-top:24px;
+}
+.stApp .st-key-home_actions button[kind=primary] {
+  background:#0d6e5b;
+  border-radius:6px;
+  padding-inline:18px;
+}
+.stApp :is(.st-key-home_actions,.st-key-case_toolbar) button[kind=tertiary] {
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid #cddce0;
+  color:#215462;
+  background:white;
+  text-decoration:none;
+  border-radius:6px;
+  padding:6px 14px;
+  min-height:44px;
+}
+.stApp :is(.st-key-home_actions,.st-key-case_toolbar) button[kind=tertiary] p {
+  text-decoration:none;
+  white-space:nowrap;
+}
+.stApp :is(.st-key-home_actions,.st-key-case_toolbar) button[kind=tertiary]:hover {
+  background:#ecf6f5;
+  color:#006f69;
+  border-color:#b1d5cc;
+  text-decoration:none;
+}
+.stApp .st-key-case_toolbar button[kind=tertiary] {
+  min-height:34px;
+  padding:4px 10px;
+}
+.stApp .st-key-case_toolbar button[kind=tertiary] p {font-size:13px}
+.stApp .st-key-case_toolbar button[kind=tertiary]::before,
+.stApp .st-key-home_actions button[kind=tertiary]::after {
+  content:"";
+  width:16px;
+  height:16px;
+  flex:none;
+  background:currentColor;
+  mask:var(--swap-icon) center/contain no-repeat;
+}
+.stApp .st-key-home_actions button[kind=tertiary]::after {
+  mask-image:var(--forward-icon);
+}
+.stApp .st-key-home_text .st-key-home_anchors {margin-top:32px}
+.stApp .sample-strip {
+  padding:0;
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  font-variant-numeric:tabular-nums;
+  margin:0;
+  max-width:446px;
+  color:#546d79;
+  line-height:1.45;
+}
+.stApp .sample-strip > div {
+  display:flex;
+  flex-direction:column-reverse;
+  gap:4px;
+}
+.stApp .sample-strip > div + div {
+  border-left:1px solid #dce6ea;
+  padding-left:clamp(12px,2.7cqi,36px);
+}
+.stApp .sample-strip :is(dt,dd) {
+  padding:0;
+  margin:0;
+  white-space:nowrap;
+}
+.stApp .sample-strip dt,
+.stApp .sample-strip dd small {font-weight:400;font-size:13px;color:#526a77}
+.stApp .sample-strip dd {
+  color:#1a4151;
+  font-family:"Segoe UI",var(--chinese);
+  font-weight:600;
+  font-size:clamp(17px,1.6cqi,19px);
+}
+.stApp .st-key-home_graphic {
+  background:#fff;
+  border:var(--sheet-border);
+  border-radius:var(--sheet-radius);
+  box-shadow:var(--sheet-shadow);
+  padding:24px 28px;
+}
+.stApp .st-key-case_toolbar h2.case-title {
+  margin:0;
+  color:#11344a;
+  font-size:clamp(17px,1.66cqi,20px);
+}
+.stApp .st-key-route_0 .st-key-questions {
+  border:0;
+  padding:0;
+}
+.stApp .st-key-route_0 h2.approach {margin:0 0 20px}
+@container (max-width:980px) {
+  .stApp .st-key-research_home .st-key-home_text {padding-right:24px}
+  .stApp .st-key-home_text .st-key-home_anchors {margin-top:24px}
+  .stApp .st-key-home_actions[data-testid=stHorizontalBlock] {gap:8px}
+  .stApp .st-key-home_actions button[kind] {padding-inline:10px}
+  .stApp .st-key-home_actions button[kind] p {font-size:13.5px}
+  .stApp .st-key-home_graphic {padding:20px 22px}
+}
+/* Keep the introduction, actions and sample sizes together above the chart. */
+@container (max-width:832px) {
+  .stApp .st-key-research_home [data-testid=stHorizontalBlock]:has(.st-key-home_text) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+  }
+  .stApp .st-key-research_home [data-testid=stColumn] {width:100%!important;flex-basis:100%!important}
+  .stApp .st-key-research_home [data-testid=stColumn]:has(.st-key-home_text),
+  .stApp .st-key-research_home [data-testid=stVerticalBlock]:has(.st-key-home_text),
+  .stApp .st-key-research_home .st-key-home_text {display:contents}
+  .stApp .st-key-home_actions[data-testid=stHorizontalBlock] {order:initial;margin-top:20px}
+  .stApp .st-key-home_text .st-key-home_anchors {margin-top:24px}
+  .stApp .st-key-home_text :is(.plain-question,.investigation) {max-width:40em}
+  .stApp .st-key-home_text .plain-question {font-size:17px}
+}
+@container (max-width:480px) {
+  .stApp .st-key-home_text .investigation {line-height:1.78}
+  .stApp .st-key-home_text .plain-question {text-wrap:pretty;font-size:16px}
+  .stApp .st-key-home_graphic {padding:16px 14px}
+  .stApp .st-key-case_toolbar h2.case-title {font-size:16px}
+  .stApp .st-key-case_toolbar button[kind=tertiary] {padding-inline:7px;gap:4px}
+  .stApp .st-key-home_actions button[kind] {padding-inline:8px}
+  .stApp .st-key-home_actions button[kind=tertiary]::after {display:none}
+  .stApp .sample-strip :is(dt,dd small) {font-size:12px}
+  .stApp .sample-strip dd {font-size:clamp(14px,4.9cqi,17px)}
+}
+@container (max-width:305px) {
+  .stApp .sample-strip > div + div {padding-left:8px}
+  .stApp .sample-strip :is(dt,dd small) {font-size:11px}
+  .stApp .sample-strip dd {font-size:14px}
+  .stApp .st-key-case_toolbar h2.case-title {font-size:15px}
+}

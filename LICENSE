@@ -2,7 +2,7 @@ MIT License (Platform Code) & CC BY-NC 4.0 (Open Aggregate Datasets & Lexicon)
 
 Copyright (c) 2026 华侨大学大学生创新训练项目组
 
-1. Software & Interface Code (app.py, finbert_live.py, configuration files):
+1. Software & Interface Code (*.py, *.css, *.js, configuration files):
    Licensed under the MIT License.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

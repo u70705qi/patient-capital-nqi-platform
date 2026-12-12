@@ -1,0 +1,73 @@
+/* The six data tables and the field dictionary share a scale, without an outer frame. */
+.stApp table:is(.firm-six-data, .pair-scores, .welch-table, .method-table, .eval-plot, .policy-table, .catalog-fields) {
+  background:#fff;
+  border:0;
+  border-collapse:collapse;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.stApp [class*="st-key-route_"] table:is(.firm-six-data, .pair-scores, .welch-table, .method-table, .eval-plot, .policy-table, .catalog-fields) :is(th, td) {
+  padding:12px 14px;
+  font-variant-numeric:tabular-nums lining-nums;
+  border:0;
+  border-bottom:1px solid #e4ecef;
+}
+.stApp table:is(.firm-six-data, .pair-scores, .welch-table, .method-table, .eval-plot, .policy-table, .catalog-fields) thead th {
+  background:#f2f6f7;
+  color:#435d6a;
+  font-weight:600;
+  vertical-align:middle;
+}
+.stApp table:is(.firm-six-data, .pair-scores, .welch-table, .eval-plot) :is(th, td):not(:first-child),
+.stApp table.policy-table :is(th, td):first-child {
+  text-align:right;
+}
+.stApp table:is(.catalog-fields, .pair-scores) {display:table;line-height:1.6}
+.stApp table.catalog-fields {margin:0;color:var(--ink);font-size:.9rem}
+.stApp table.catalog-fields :is(th, td) {text-align:left;vertical-align:top}
+.stApp table.catalog-fields tbody th {font-weight:550}
+.stApp table.welch-table caption {padding-bottom:10px}
+.stApp table.policy-table :is(th, td):first-child {width:4.75rem}
+.stApp table.policy-table :is(th, td):last-child {width:6.5rem}
+.stApp [data-testid=stDataFrame] canvas {font-variant-numeric:tabular-nums lining-nums}
+@media (hover:hover) {
+  .stApp table:is(.firm-six-data, .pair-scores, .welch-table, .method-table, .eval-plot, .policy-table, .catalog-fields) tbody tr:hover {
+    background:#f5faf9;
+  }
+}
+
+/* Keep the horizontal scrollbar local to the table on compact screens. */
+.stApp [data-testid=stHtml]:has(.firm-six-data, .eval-plot, .pair-scores) {
+  max-width:100%;
+  overflow-x:auto;
+  scrollbar-width:thin;
+}
+@media (max-width:900px) {
+  .stApp [class*="st-key-route_"] table.firm-six-data :is(th, td) {padding-inline:6px}
+}
+@media (max-width:740px) {
+  .stApp [class*="st-key-route_"] table:is(.method-table, .pair-scores, .welch-table, .eval-plot, .catalog-fields) :is(th,td) {
+    padding-inline:7px;
+  }
+  /* Policy entries already switch to stacked rows with their own padding here. */
+  .stApp [class*="st-key-route_"] table.policy-table tbody tr td {
+    padding:0;
+    border:0;
+    text-align:left;
+  }
+  .stApp [class*="st-key-route_"] table.policy-table tbody tr td:is(:first-child, :last-child) {
+    width:auto;
+    min-width:0;
+  }
+}
+@media (max-width:510px) {
+  .stApp [class*="st-key-route_"] table:is(.firm-six-data, .eval-plot, .pair-scores) :is(th, td) {
+    padding-inline:4px;
+  }
+  .stApp table.pair-scores {font-size:.82rem}
+  .stApp table.eval-plot {min-width:284px}
+  .stApp table.eval-plot thead th:nth-child(3) {width:4.2rem}
+  .stApp table.eval-plot:has(.eval-correct) thead th:nth-child(3) {width:2.5rem}
+  .stApp table.eval-plot thead th.eval-correct {width:3.95rem}
+  .stApp table.eval-plot th:first-child {width:6rem}
+  .stApp .eval-scale span:nth-child(2) {display:none}
+}

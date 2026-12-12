@@ -1,0 +1,95 @@
+/* Consistent title, toolbar and reading space across the research site. */
+.stApp .block-container {
+  padding-bottom:calc(100px + env(safe-area-inset-bottom))!important;
+}
+.stApp .research-footer {padding-bottom:0}
+.stApp [data-testid=stMain] {scroll-padding-bottom:92px}
+.stApp [class*="st-key-route_"] h1:is(.research-question,.page-title,.firm-heading,.atlas-title,.research-view) {
+  font-family:var(--display)!important;
+  font-size:clamp(26px,2.44vw,35px)!important;
+  font-weight:700!important;line-height:1.42!important;
+  margin:0 0 .65rem!important;padding:0!important;
+  letter-spacing:.005em;color:#11344a;text-wrap:balance;
+}
+.stApp .firm-heading small {font-family:var(--chinese);font-size:.6em}
+.stApp .st-key-hero .research-question + p {margin-top:.85rem}
+.stApp .sv-heading h2.verdict.review, .sv-lines .review {color:#8c541c}
+.stApp .sv-lines .sv-reason {color:#6f542f;font-size:13px;line-height:1.7;margin-top:6px;overflow-wrap:anywhere}
+.stApp [data-baseweb=tab-highlight],.stApp [role=tab] .react-aria-SelectionIndicator {display:none!important}
+.stApp [data-testid=stTabs] [role=tablist] [role=tab] {
+  position:relative;transition:none!important;box-shadow:none!important;
+}
+.stApp [data-testid=stTabs] [role=tab][aria-selected=true]::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:#007b6e;
+}
+.stApp [data-testid=stTabs] [role=tab][aria-selected=true] p{color:#006f66}
+.stApp [data-testid=stTabs] [role=tab][aria-selected=false] p{color:#405968}
+.stApp [data-stale="true"]:is([class*="st-key-route_"],[data-testid=stTabs]),
+.stApp [class*="st-key-route_"] [data-stale="true"] {visibility:hidden;transition:none!important}
+
+.stApp .st-key-firm_tools button[kind]:is(:hover,:focus),.stApp .st-key-firm_tools button[kind]:is(:hover,:focus) * {text-decoration:none!important}
+.stApp :is(.st-key-firm_tools,.st-key-toolbar,.st-key-factor_tools,.st-key-text_menu,.st-key-text_actions)
+ [data-testid=stPopover] button[kind]:is(:hover,:focus,[aria-expanded=true]),
+.stApp :is(.st-key-firm_tools,.st-key-toolbar,.st-key-factor_tools,.st-key-text_menu,.st-key-text_actions)
+ [data-testid=stPopover] button[kind]:is(:hover,:focus,[aria-expanded=true]) * {
+  text-decoration:none!important;
+}
+.stApp :is(.st-key-firm_tools,.st-key-toolbar,.st-key-factor_tools,.st-key-text_actions,.st-key-text_menu)
+ [data-testid=stPopover] button[kind]:is(:hover,:focus,[aria-expanded=true]) {
+  color:#006b64;background:#edf7f5;box-shadow:inset 0 -2px #008075!important;border-radius:3px 3px 0 0;
+}
+.stApp .st-key-navigation button[kind=secondary]:is(:hover,:focus,[aria-expanded=true]) {
+  box-shadow:none!important;color:#00776b;
+}
+.stApp .st-key-navigation [data-testid=stPopover] button[kind=secondary] {box-shadow:none!important}
+.stApp .st-key-navigation [data-testid=stPopover] button[kind=primary] {box-shadow:inset 0 -3px #006f69!important}
+/* Portals render outside the app root. Size by popup content, never all popups. */
+:is([data-testid=stPopoverBody],[data-baseweb=popover],[data-baseweb=popover] > div,.react-aria-Popover):has(.explore-popover-marker){
+  width:min(152px,calc(100vw - 28px))!important;min-width:0!important;box-sizing:border-box;
+}
+:is([data-testid=stPopoverBody],[data-baseweb=popover],[data-baseweb=popover] > div,.react-aria-Popover):has(.legend-popover-marker){
+  width:min(452px,calc(100vw - 32px))!important;min-width:0!important;box-sizing:border-box;
+}
+[data-testid=stPopoverBody]:has(.explore-popover-marker){padding:8px!important}
+[data-testid=stPopoverBody]:has(.explore-popover-marker) [data-testid=stVerticalBlock]{gap:2px}
+[data-testid=stPopoverBody]:has(.explore-popover-marker) button{justify-content:flex-start;min-height:40px;padding-inline:18px}
+[data-testid=stPopoverBody]:has(.explore-popover-marker) button:hover{background:#eef7f5;color:#006b64}
+[data-testid=stElementContainer]:has(:is(.legend-popover-marker,.explore-popover-marker)){display:none}
+
+/* The drawer occupies a dedicated right column when the chart can still fit. */
+.stApp .st-key-guide_launch {bottom:max(18px,env(safe-area-inset-bottom))}
+@media (min-width:1200px){
+ .stApp .block-container:has(.st-key-guide_window){
+    margin-right:var(--guide-width)!important;margin-left:auto!important;width:calc(100% - var(--guide-width))!important;
+    padding-inline:clamp(22px,2.5vw,42px)!important;max-width:1240px;
+ }
+ .stApp .block-container:has(.st-key-guide_window) .st-key-navigation[data-testid=stHorizontalBlock]{gap:clamp(9px,1.35vw,20px)}
+ .stApp .block-container:has(.st-key-guide_window) .st-key-navigation button[kind] p{font-size:14px}
+}
+/* The collapsed button sits in the outer margin, outside charts and controls. */
+@media(min-width:621px) and (max-width:1650px){
+ .stApp .st-key-guide_launch{right:9px;bottom:max(22px,env(safe-area-inset-bottom))}
+ .stApp .st-key-guide_launch button[kind]{
+    flex-direction:column;gap:6px;padding:.7rem 0;width:40px;min-height:108px;
+    border-radius:20px;box-shadow:0 3px 12px #123a4b1c;
+ }
+ .stApp .st-key-guide_launch button[kind] [data-has-shortcut]{
+    flex-direction:column;gap:7px;justify-content:center;align-items:center;
+ }
+ .stApp .st-key-guide_launch button[kind] [data-testid=stIconMaterial]{font-size:17px}
+ .stApp .st-key-guide_launch button[kind] p{
+    writing-mode:vertical-rl;font-size:13px;letter-spacing:.12em;line-height:1.35;white-space:nowrap;
+ }
+}
+@media(width < 960px){
+ .stApp .block-container {padding-right:52px!important}
+ .stApp .st-key-guide_launch {right:6px}
+}
+@media(max-width:620px){
+ .stApp [class*="st-key-route_"] h1:is(.research-question,.page-title,.firm-heading,.atlas-title,.research-view) {
+    font-size:clamp(19px,5.5vw,25px)!important;margin-bottom:.5rem!important;
+ }
+ .stApp .st-key-guide_launch {right:12px;bottom:12px}
+ .stApp [data-testid=stMain]:has(.st-key-guide_launch){max-height:calc(100dvh - 64px - env(safe-area-inset-bottom));box-shadow:0 1px #e4ecee}
+}
+@media print{.stApp .block-container{width:100%!important;margin:0!important;padding:0!important}}

@@ -1,0 +1,44 @@
+#quadrant-chart {
+  position:relative; box-sizing:border-box; width:100%; min-width:0; container-type:inline-size;
+  color:#334e63; font:13px/1.5 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.q-grid {position:relative; height:364px; margin:0 6px 32px 68px}
+.q-grid::before, .q-grid::after {position:absolute; content:""; pointer-events:none}
+.q-grid::before {left:60%; top:0; bottom:0; border-left:1px dashed #a7bfc7}
+.q-grid::after {left:0; right:0; top:50%; border-top:1px solid #c8d6dc}
+.q-axis,.q-summary {position:absolute; pointer-events:none; white-space:pre; text-align:center}
+.q-axis.held,.q-axis.absent {right:calc(100% + 10px); transform:translateY(-50%); text-align:right}
+.q-axis.held {top:25%}
+.q-axis.absent {top:75%}
+.q-axis.low,.q-axis.high {top:calc(100% + 6px); transform:translateX(-50%)}
+.q-axis.low {left:30%}
+.q-axis.high {left:80%}
+.q-summary {display:flex; gap:10px; color:#526879}
+.q-summary b {font-weight:600}
+.q-dot {
+  position:absolute; transform:translate(-50%,-50%); display:grid; place-items:center;
+  width:min(16px,1.4%); height:2.88%; padding:0; margin:0; background:none; border:0;
+  appearance:none; cursor:pointer; touch-action:manipulation; outline:none;
+}
+.q-dot::before {
+  content:""; border-radius:50%; width:min(8.5px,83%); aspect-ratio:1;
+  background:var(--tone); opacity:.89;
+}
+.q-dot.muted::before {background:#c2cfd7; opacity:.58}
+.q-dot:is(:hover,:focus-visible,.chosen) {z-index:2}
+.q-dot:is(:hover,:focus-visible,.chosen)::before {
+  opacity:1; background:var(--tone); box-shadow:0 0 0 1.4px white,0 0 0 3px var(--tone);
+}
+.q-tip {
+  position:absolute; z-index:5; pointer-events:none; box-sizing:border-box; width:max-content;
+  max-width:calc(100% - 4px); padding:9px 13px; border-radius:5px; background:#123950;
+  color:white; font-size:13px; line-height:1.65; box-shadow:0 6px 18px #183d5321;
+}
+.q-tip b {display:block; margin-bottom:3px; font-weight:600}
+@container(max-width:530px) {
+  .q-grid {margin-left:52px; margin-right:2px; height:320px; font-size:11.5px}
+  .q-axis.held,.q-axis.absent {right:calc(100% + 5px)}
+  .q-summary {gap:5px}
+  .q-tip {font-size:12px}
+}

@@ -1,0 +1,71 @@
+/* Self-contained outline icons inherit the colour of the action. */
+:root {
+  --download-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M10 2v10m-4-4 4 4 4-4M3 12v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4%22%2F%3E%3C%2Fsvg%3E");
+  --swap-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M3 6h14l-3.5-3.5m3.5 11H3l3.5 3.5%22%2F%3E%3C%2Fsvg%3E");
+  --peer-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M2 7h8L6.5 3.5M10 7 6.5 10.5M18 13h-8l3.5 3.5M10 13l3.5-3.5%22%2F%3E%3C%2Fsvg%3E");
+  --calc-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Crect x%3D%223.5%22 y%3D%222%22 width%3D%2213%22 height%3D%2216%22 rx%3D%222%22%2F%3E%3Cpath d%3D%22M6.5 6h7M7 10h.2m2.7 0h.2m2.7 0h.2M7 14h.2m2.7 0h.2m2.7 0h.2%22%2F%3E%3C%2Fsvg%3E");
+  --back-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M17 10H3l6-6m-6 6 6 6%22%2F%3E%3C%2Fsvg%3E");
+  --search-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Ccircle cx%3D%228.5%22 cy%3D%228.5%22 r%3D%225.8%22%2F%3E%3Cpath d%3D%22m13 13 4.5 4.5%22%2F%3E%3C%2Fsvg%3E");
+  --info-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Ccircle cx%3D%2210%22 cy%3D%2210%22 r%3D%227.5%22%2F%3E%3Cpath d%3D%22M10 9v5m0-8v.3%22%2F%3E%3C%2Fsvg%3E");
+  --upload-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M10 13V3M6 7l4-4 4 4M3 12v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4%22%2F%3E%3C%2Fsvg%3E");
+  --filter-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' stroke='black' stroke-width='1.25' stroke-linecap='round' fill='none'%3E%3Cpath d='M1 3.5h3m3 0h8M1 8h8m3 0h3M1 12.5h4m3 0h7'/%3E%3Ccircle cx='5.5' cy='3.5' r='1.45'/%3E%3Ccircle cx='10.5' cy='8' r='1.45'/%3E%3Ccircle cx='6.5' cy='12.5' r='1.45'/%3E%3C/svg%3E");
+  --forward-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M3 10h14l-6-6m6 6-6 6%22%2F%3E%3C%2Fsvg%3E");
+  --compare-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Crect x%3D%222%22 y%3D%224%22 width%3D%226%22 height%3D%2212%22 rx%3D%221.5%22%2F%3E%3Crect x%3D%2212%22 y%3D%224%22 width%3D%226%22 height%3D%2212%22 rx%3D%221.5%22%2F%3E%3C%2Fsvg%3E");
+  --threshold-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M3 6h14M3 14h14M7 3v6m6 2v6%22%2F%3E%3C%2Fsvg%3E");
+  --reset-icon:url("data:image/svg+xml,%3Csvg xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox%3D'0 0 20 20' fill%3D'none' stroke%3D'black' stroke-width%3D'1.6' stroke-linecap%3D'round' stroke-linejoin%3D'round'%3E%3Cpath d%3D%22M3 4v5h5M3 9a7 7 0 1 1 .6 4%22%2F%3E%3C%2Fsvg%3E");
+}
+:is(.st-key-bt_more,.st-key-quad_more) {--action-icon:var(--filter-icon)}
+.st-key-firm_filters {--action-icon:var(--swap-icon)}
+.st-key-firm_comparison {--action-icon:var(--peer-icon)}
+.st-key-firm_sim_start {--action-icon:var(--calc-icon)}
+.st-key-firm_sim_back {--action-icon:var(--back-icon)}
+.st-key-quad_find {--action-icon:var(--search-icon)}
+.st-key-quad_legend {--action-icon:var(--info-icon)}
+.st-key-text_import {--action-icon:var(--upload-icon)}
+.st-key-live_compare {--action-icon:var(--compare-icon)}
+.st-key-threshold_options {--action-icon:var(--threshold-icon)}
+.st-key-home_data, [data-testid=stDownloadButton] {--action-icon:var(--download-icon)}
+:is(.st-key-firm_clear,.st-key-firm_unpair,.st-key-quad_reset,.st-key-bt_reset) {--action-icon:var(--reset-icon)}
+.stApp [class*="st-key-route_"] :is(.stButton button[kind=secondary],
+  [data-testid=stPopover] button[kind=secondary], [data-testid=stDownloadButton] button),
+[data-testid=stPopoverBody]:not(:has(.explore-popover-marker)) .stButton button[kind=secondary] {
+  display:inline-flex;flex-shrink:0;align-items:center;justify-content:center;
+  min-height:38px;gap:6px;padding:7px 12px;
+  border:1px solid #CDDCE0;background:#fff;border-radius:6px;
+  box-shadow:none;color:#214e5d;line-height:1.45;text-decoration:none;
+  transition:background-color .14s,color .14s,border-color .14s;
+}
+.stApp [class*="st-key-route_"] :is(.stButton button[kind=secondary],
+  [data-testid=stPopover] button[kind=secondary], [data-testid=stDownloadButton] button) p {
+  font-size:14px;font-weight:500;line-height:1.45;text-decoration:none;
+}
+.stApp [class*="st-key-route_"] [data-testid=stDownloadButton] button p {white-space:nowrap}
+.stApp [class*="st-key-route_"] :is(.stButton button[kind=secondary],
+  [data-testid=stPopover] button[kind=secondary], [data-testid=stDownloadButton] button):not(:disabled):is(:hover,:focus-visible,[aria-expanded=true]),
+[data-testid=stPopoverBody] .stButton button[kind=secondary]:not(:disabled):hover {
+  color:#006F69;background:#ECF6F5;border-color:#accfc8;box-shadow:none!important;
+  text-decoration:none;
+}
+.stApp [class*="st-key-route_"] :is(.stButton button[kind=secondary],
+  [data-testid=stPopover] button[kind=secondary], [data-testid=stDownloadButton] button)::before,
+[data-testid=stPopoverBody] .stButton button[kind=secondary]::before {
+  content:"";width:16px;height:16px;flex:0 0 16px;background:currentColor;
+  mask:var(--action-icon,var(--forward-icon)) center / contain no-repeat;
+}
+.stApp [class*="st-key-route_"] [data-testid=stDownloadButton] button {color:#16615b}
+.stApp [class*="st-key-route_"] button[kind=primary] {border-radius:6px}
+.stApp [class*="st-key-route_"] [data-testid=stDownloadButton] button:disabled {opacity:.55}
+@media(max-width:1100px) {
+  .stApp [class*="st-key-route_"] :is(.st-key-firm_tools,.st-key-toolbar,.st-key-text_menu,.st-key-text_actions) button[kind=secondary] {
+    padding-inline:9px
+  }
+}
+@media(max-width:620px) {
+  .stApp [class*="st-key-route_"] :is(.stButton button[kind=secondary],
+  [data-testid=stPopover] button[kind=secondary], [data-testid=stDownloadButton] button){padding:6px 9px;min-height:36px}
+  .stApp [class*="st-key-route_"] :is(.stButton button[kind=secondary],
+  [data-testid=stPopover] button[kind=secondary], [data-testid=stDownloadButton] button) p{font-size:13px}
+  .stApp [class*="st-key-route_"] [data-testid=stDownloadButton] button p {white-space:normal;word-break:keep-all}
+  .stApp [class*="st-key-route_"] :is(.st-key-firm_tools,.st-key-text_actions,.st-key-toolbar) button[kind=secondary] {padding-inline:7px}
+  .stApp [class*="st-key-route_"] :is(.st-key-text_actions,.st-key-toolbar) button[kind=secondary]::before {width:14px;height:14px;flex-basis:14px}
+}

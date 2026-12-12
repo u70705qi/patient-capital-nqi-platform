@@ -1,0 +1,156 @@
+/* Macro profile and policy filters use the same underline as the main controls. */
+.stApp :is(.st-key-controls_macro_profile,.st-key-controls_policy)
+  :is(.react-aria-ComboBox [role=group],[data-baseweb=select]>div) {
+  min-width:0;
+  width:100%;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #c7d9db;
+  border-radius:0;
+  box-shadow:none;
+}
+.stApp :is(.st-key-controls_macro_profile,.st-key-controls_policy)
+  :is(.react-aria-ComboBox [role=group],[data-baseweb=select]>div):focus-within {
+  border-bottom:2px solid #007368;
+}
+.stApp :is(.st-key-controls_macro_profile,.st-key-controls_policy)
+  :is([data-testid=stElementContainer],.react-aria-ComboBox,input) {
+  min-width:0;
+  max-width:100%;
+}
+
+/* Ten-year comparison, including province and industry selectors. */
+.stApp .st-key-controls_macro_comparison .stMultiSelect {
+  width:100%;
+  max-width:640px;
+}
+.stApp .st-key-controls_macro_comparison .stMultiSelect
+ :is([data-baseweb=select]>div,.react-aria-ComboBox [role=group],[data-testid=stMultiSelectContainer]) {
+  border:0;border-bottom:1px solid #c7d9db;border-radius:0;
+  background:transparent;box-shadow:none;
+}
+.stApp .st-key-controls_macro_comparison .stMultiSelect
+ :is([data-baseweb=select]>div,.react-aria-ComboBox [role=group],[data-testid=stMultiSelectContainer]):focus-within {
+  border-bottom-color:#007368;box-shadow:inset 0 -1px #007368;
+}
+/* Keep the file-format label with the download icon. */
+.stApp .st-key-band_open_catalog :is([data-testid=stDownloadButton],[data-testid=stElementContainer]:has([data-testid=stDownloadButton])) {
+  width:max-content!important;
+  flex:0 0 auto;
+}
+.stApp .st-key-band_open_catalog [data-testid=stDownloadButton] :is(button,p) {
+  white-space:nowrap;
+  word-break:normal;
+  overflow-wrap:normal;
+}
+.stApp .st-key-band_open_catalog [data-testid=stDownloadButton] button {
+  padding-inline:.8rem;
+  scroll-margin-bottom:6rem;
+}
+
+.stApp table.policy-table {
+  display:table;
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:.6rem 0 1.6rem;
+  color:var(--ink);
+}
+.stApp table.policy-table :is(th,td) {
+  padding:.88rem .65rem;
+  line-height:1.75;
+  font-size:.9rem;
+  text-align:left;
+  vertical-align:top;
+  border:0;
+  border-bottom:1px solid var(--divider);
+}
+.stApp table.policy-table th {color:var(--quiet);font-weight:550}
+.stApp table.policy-table :is(th,td):first-child {
+  width:4.35rem;
+  min-width:4.35rem;
+  padding-left:0;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.stApp table.policy-table th:nth-child(2) {width:15%}
+.stApp table.policy-table th:nth-child(3) {width:21%}
+.stApp table.policy-table :is(th,td):last-child {
+  width:6rem;
+  min-width:6rem;
+  padding-right:.35rem;
+  text-align:right;
+  white-space:nowrap;
+}
+.stApp table.policy-table td a {
+  display:inline-block;
+  white-space:nowrap;
+  color:var(--teal);
+  text-underline-offset:.25em;
+  scroll-margin-bottom:6rem;
+}
+@media (max-width:740px) {
+  /* Narrow screens retain both the date and the source in the first line. */
+  .stApp table.policy-table, .stApp table.policy-table tbody {display:block}
+  .stApp table.policy-table thead {
+    position:absolute;
+    width:1px;
+    height:1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+  }
+  .stApp table.policy-table tbody tr {
+    display:grid;
+    grid-template-columns:3.3rem minmax(0,1fr) max-content;
+    align-items:baseline;
+    column-gap:.35rem;
+    row-gap:.32rem;
+    padding:1rem 0;
+    border-bottom:1px solid var(--divider);
+  }
+  .stApp table.policy-table tbody tr td {
+    display:block;
+    padding:0;
+    border:0;
+    color:var(--quiet);
+    font-size:.87rem;
+  }
+  .stApp table.policy-table tbody tr td:is(:first-child,:last-child) {
+    width:auto;
+    min-width:0;
+    padding:0;
+  }
+  .stApp table.policy-table tbody tr td:nth-child(3),
+  .stApp table.policy-table tbody tr td:nth-child(4) {grid-column:1/-1}
+  .stApp table.policy-table tbody tr td:nth-child(3) {font-size:.98rem;font-weight:550;color:var(--ink)}
+  .stApp table.policy-table tbody tr td:last-child {grid-row:1;grid-column:3;padding-inline-end:.3rem}
+}
+
+/* Static definitions and validation methods. */
+.stApp table.method-table {
+  display:table;
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  margin:0;
+  color:var(--ink);
+}
+.stApp table.method-table :is(th,td) {
+  padding:.46rem .7rem;
+  text-align:left;
+  vertical-align:top;
+  line-height:1.6;
+  font-size:.9rem;
+  font-weight:400;
+  border:0;
+  border-bottom:1px solid var(--divider);
+  overflow-wrap:anywhere;
+}
+.stApp table.method-table th {font-weight:550}
+.stApp table.method-table thead th {color:var(--quiet)}
+.stApp table.method-table th:first-child {width:19%;padding-left:0}
+.stApp table.method-table :is(th,td):last-child {padding-right:0}
+@media (max-width:640px) {
+  .stApp table.method-table :is(th,td) {font-size:.83rem;padding:.48rem .32rem}
+  .stApp table.method-table th:first-child {width:5rem}
+}

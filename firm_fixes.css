@@ -1,0 +1,68 @@
+/* Firm profiles and the simulator share a legend that can wrap independently of the radar. */
+.stApp :is(.st-key-firm_six,.st-key-band_sim_radar) [data-testid="stVerticalBlock"],
+.stApp .st-key-band_sim_radar {gap:.45rem}
+.stApp .firm-radar-legend {
+  display:flex;justify-content:center;flex-wrap:wrap;align-items:center;
+  gap:.35rem 1.15rem;color:var(--quiet);font-size:.84rem;line-height:1.4;
+}
+.firm-radar-legend span {display:inline-flex;align-items:center;gap:.4rem}
+.firm-radar-legend span::before {content:"";width:1.3rem;border-top:2px solid var(--teal)}
+.firm-radar-legend .series-dash::before {border-top:2px dashed #667e91}
+.firm-radar-legend .series-dot::before {border-top:2px dotted #395c9c}
+.stApp .st-key-band_sim_radar .firm-radar-legend {margin-bottom:.65rem}
+.stApp table.firm-six-data {
+  width:100%;margin:0;border-collapse:collapse;border:none;display:table;
+  color:var(--ink);font-size:.91rem;font-variant-numeric:tabular-nums;
+}
+.stApp .firm-six-data :is(th,td) {
+  padding:.6rem .3rem;text-align:right;border:0;border-bottom:1px solid var(--divider);
+  white-space:nowrap;line-height:1.5;font-weight:400;
+}
+.stApp .firm-six-data thead th {color:var(--quiet);font-size:.86rem}
+.stApp .firm-six-data th:first-child {padding-left:0;text-align:left}
+.stApp .firm-six-data td:first-of-type {color:var(--teal);font-weight:600}
+.stApp .firm-six-data :is(th,td):last-child {padding-right:0}
+.stApp .st-key-band_sim_table [data-testid="stElementContainer"]:has(.sim-gap-list),
+.stApp .sim-gap-list {display:none}
+@media (max-width:1120px) {
+  .stApp .st-key-sim_gap_grid {display:none}
+  .stApp .st-key-band_sim_table [data-testid="stElementContainer"]:has(.sim-gap-list),
+  .stApp ul.sim-gap-list {display:block}
+  .stApp ul.sim-gap-list {
+    list-style:none;padding:0;margin:0;color:var(--ink);font-size:.9rem;
+    font-variant-numeric:tabular-nums;border-top:1px solid var(--divider);
+  }
+  .stApp .sim-gap-list li {
+    margin:0;list-style:none;padding:.8rem 0 .9rem;border-bottom:1px solid var(--divider);
+  }
+  .sim-gap-title {
+    display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline;
+    gap:.4rem 1rem;line-height:1.55;font-weight:500;
+  }
+  .sim-gap-title strong {color:var(--teal);font-weight:600}
+  .sim-gap-title small,.stApp .sim-gap-list dt {font-size:.8rem;font-weight:400;color:var(--quiet)}
+  .sim-gap-title strong small {margin-right:.45rem}
+  .stApp .sim-gap-list dl {
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45rem 1rem;
+    margin:.5rem 0 0;padding:0;line-height:1.5;
+  }
+  .stApp .sim-gap-list :is(dt,dd) {margin:0;padding:0;overflow-wrap:anywhere}
+}
+@media (max-width:760px) {
+  .stApp .sim-gap-list dl {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:510px) {
+  .stApp .sim-gap-title {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.65rem}
+  .stApp .sim-gap-title strong {text-align:right}
+  .stApp .sim-gap-title small {display:block;margin:0}
+  .stApp .sim-gap-title strong small {margin-bottom:.08rem}
+  .stApp .firm-radar-legend {font-size:.78rem;gap:.32rem .8rem}
+  .stApp .firm-six-data :is(th,td) {padding:.5rem .15rem;font-size:.8rem}
+  .stApp .firm-six-data thead th {font-size:.76rem}
+}
+@media (max-width:344px) {
+  .stApp .sim-gap-title {display:flex}
+  .stApp .sim-gap-title strong {text-align:left}
+  .stApp .sim-gap-title small {display:inline}
+  .stApp .sim-gap-list dl {font-size:.8rem}
+}

@@ -1,0 +1,106 @@
+/* Keep the reading guide at the edge of the viewport. */
+.stApp .st-key-guide_launch {
+ position:fixed!important;right:clamp(16px,2.4vw,40px);bottom:max(24px,env(safe-area-inset-bottom));
+ z-index:980;isolation:isolate;width:max-content!important;max-width:calc(100vw - 28px)!important;box-sizing:border-box;
+}
+.stApp .st-key-guide_launch button[kind]{background:#123a4b;border:0;color:white;min-height:44px;border-radius:25px;padding:.65rem 1.12rem;box-shadow:0 4px 18px #0a334226;gap:.5rem}
+.stApp .st-key-guide_launch button[kind] p {font-weight:500;font-size:14px;letter-spacing:.05em}
+.stApp .st-key-guide_launch button[kind]:hover {background:#006e65}
+.stApp .st-key-guide_launch [data-testid=stIconMaterial] {color:#a0e4d4;font-size:20px}
+.stApp {--guide-width:min(352px,calc(100vw - 48px))}
+.stApp .st-key-guide_dismiss,
+.stApp .st-key-guide_dismiss button[kind] {
+ position:fixed!important;inset:0!important;z-index:1001;width:100vw!important;
+ height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;box-sizing:border-box;
+}
+.stApp .st-key-guide_dismiss button[kind],
+.stApp .st-key-guide_dismiss button[kind]:is(:hover,:active,:focus) {
+ background:rgba(15,23,42,0.16)!important;border:0;border-radius:0;
+ box-shadow:none;cursor:pointer;touch-action:none;transition:none;
+}
+.stApp .st-key-guide_dismiss button[kind] > * {position:absolute;clip-path:inset(50%);overflow:hidden;width:1px;height:1px}
+.stApp .st-key-guide_window {
+ position:fixed!important;top:0;bottom:0;right:0;z-index:1002;isolation:isolate;
+ width:var(--guide-width)!important;max-width:var(--guide-width)!important;
+ height:100dvh!important;max-height:100dvh!important;margin:0;
+ box-sizing:border-box;padding:env(safe-area-inset-top) 20px 0;
+ background:#fff;box-shadow:-7px 0 28px rgba(15,23,42,.09);
+ border:0;border-radius:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
+ display:flex;flex-direction:column;align-items:stretch;
+}
+.stApp .st-key-guide_window > * {flex-shrink:0}
+/* Streamlit wraps each child block in a flex item. Pin those items so the
+   header and composer also stay visible when long answers scroll. */
+.stApp .st-key-guide_window > :has(> .st-key-guide_bar) {
+ position:sticky;top:0;z-index:6;background:white;
+}
+.stApp .st-key-guide_window > :has(> .st-key-guide_composer) {
+ margin-top:auto;position:sticky;bottom:0;z-index:5;background:white;
+}
+.stApp .st-key-guide_window .st-key-guide_composer {
+ background:#fff;padding:10px 0 max(18px,env(safe-area-inset-bottom));
+ border-top:1px solid #e1ebed;
+}
+.stApp [data-testid=stMain]:has(.st-key-guide_window){overflow:hidden;scrollbar-gutter:stable}
+.stApp .block-container:has(.st-key-guide_window) :is(.st-key-mast,[class*="st-key-route_"],.research-footer) {
+ interactivity:inert;
+}
+.stApp .st-key-guide_bar[data-testid=stHorizontalBlock] {align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid #e1ebed;padding:12px 0 9px}
+.guide-title{font-size:17px;letter-spacing:.02em;font-weight:550;color:#153649}
+.guide-title small{vertical-align:middle;font-size:12px;font-weight:400;color:#007266;margin-left:.62rem}
+.guide-title small:before {content:"";display:inline-block;width:6px;height:6px;background:#199480;border-radius:50%;margin:0 6px 2px 0}
+.stApp .st-key-guide_window button[kind=tertiary]{color:#22695f;text-align:left;padding:.32rem 0;box-shadow:none;min-height:36px;justify-content:flex-start}
+.stApp .st-key-guide_window button[kind] p{font-weight:450;font-size:14px;line-height:1.6}
+.stApp .st-key-guide_window button[kind=tertiary]:hover{color:#004f4b;text-decoration:underline;text-underline-offset:3px;background:transparent}
+.stApp .st-key-guide_bar button[kind] {color:#577080}
+.stApp .st-key-guide_bar button[kind] p {font-size:12px}
+.stApp .st-key-guide_bar [data-testid=stIconMaterial]{font-size:18px}
+.stApp .guide-intro {padding:14px 0 12px}
+.guide-intro small,.guide-dialog small {font-size:12px;color:#5a7485}
+.stApp .guide-intro p {font-size:15px;line-height:1.75;margin:4px 0 0;color:#15364b}
+.stApp .st-key-guide_prompts button[kind]{min-height:39px;border-radius:0;justify-content:space-between;border-bottom:1px solid #edf1f3}
+.stApp .st-key-guide_prompts button[kind]:after {content:"›";font:18px/1 Arial,sans-serif;color:#6c9396}
+.stApp .guide-next {padding-top:14px;color:#4e6879;font-size:13px;line-height:1.75}
+.stApp .st-key-guide_jump button[kind] {color:#006e64;gap:.25rem}
+.stApp .st-key-guide_jump button[kind] p {font-weight:550}
+.stApp .st-key-guide_window [data-testid=stForm] {margin:0;padding:0!important;border:none}
+.stApp .st-key-guide_write[data-testid=stHorizontalBlock] {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.stApp .st-key-guide_write input {font-size:14px;background:#f4f8f8}
+.stApp .st-key-guide_write button[kind]{border-radius:6px;color:white;background:#006f65;border:0;padding:.35rem .9rem;min-height:40px}
+.stApp .st-key-guide_write button[kind]:hover{background:#005349}
+.stApp .guide-dialog {margin:14px 0 9px;overflow-wrap:anywhere}
+.stApp .guide-dialog p {font-size:14px;line-height:1.83;color:#15384a;margin:0 0 10px}
+.stApp .guide-dialog .guide-ask {margin-left:auto;max-width:90%;width:fit-content;border-radius:10px 10px 0 10px;background:#e8f5f1;padding:6px 12px;color:#00695e}
+.stApp .st-key-guide_window .stExpander summary{min-height:36px;padding-left:0}
+.stApp .st-key-guide_window .stExpander summary p{font-size:13px;font-weight:400}
+.stApp .st-key-guide_further[data-testid=stHorizontalBlock] {justify-content:space-between}
+.stApp .research-footer{padding-bottom:3.3rem}
+@media (max-width:620px){
+ .stApp .st-key-guide_launch{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}
+ .stApp .st-key-guide_window{padding-inline:14px}
+ .stApp .st-key-guide_launch button[kind]{min-height:40px;padding:.46rem .78rem;gap:.35rem}
+ .stApp .st-key-guide_launch button[kind] p {font-size:13px}
+ .stApp .st-key-guide_window button[kind] p,.stApp .guide-dialog p {font-size:14px}
+ .stApp .st-key-guide_write input{font-size:16px}
+ .stApp .st-key-guide_bar button[kind] p{font-size:12px}
+ .stApp h1.research-view{font-size:clamp(20px,5.5vw,23px);text-wrap:pretty}
+ .stApp .st-key-text_menu button[kind] p{font-size:13px}
+}
+@media(max-width:435px){
+ .stApp .st-key-text_menu [data-testid=stElementContainer]:has([data-testid=stPopover]) button[kind]{min-width:0;padding:0 .15rem}
+ .stApp .st-key-text_menu [data-testid=stElementContainer]:has([data-testid=stPopover]) [data-testid=stIconMaterial]:first-child{display:none}
+ .stApp .st-key-text_menu [data-testid=stElementContainer]:has([data-testid=stButtonGroup]) button{padding-inline:6px}
+}
+@media print{.st-key-guide_launch,.st-key-guide_window,.st-key-guide_dismiss{display:none!important}}
+
+.stApp .st-key-guide_prompts button[kind]>div {flex:1;justify-content:flex-start}
+.stApp .st-key-guide_prompts button[kind] :is(p, [data-testid=stMarkdownContainer]){width:100%;text-align:left}
+.stApp .st-key-guide_launch {bottom:clamp(12px,2vh,22px)}
+@media(max-width:620px) {
+ .stApp .st-key-guide_window .st-key-guide_bar {padding-top:6px}
+ .stApp .st-key-guide_launch {right:12px}
+ .stApp .st-key-guide_launch button[kind] {background:#174154f5}
+ .stApp .st-key-text_menu [data-testid=stElementContainer]:has([data-testid=stPopover]) {width:fit-content!important}
+ .stApp h1.research-view {font-size:clamp(19px,5.15vw,23px)}
+}

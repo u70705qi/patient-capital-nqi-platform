@@ -17,7 +17,8 @@ APP_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = APP_DIR.parents[2] if len(APP_DIR.parents) > 2 else APP_DIR
 if APP_DIR.parent.name == "outputs":
     PROJECT_ROOT = APP_DIR.parent.parent
-MODEL_DIR = PROJECT_ROOT / "outputs" / "模型评估" / "best_model"
+LOCAL_MODEL_DIR = APP_DIR / "best_model"
+MODEL_DIR = LOCAL_MODEL_DIR if LOCAL_MODEL_DIR.is_dir() else (PROJECT_ROOT / "outputs" / "模型评估" / "best_model")
 FROZEN_THRESHOLD = 0.1478390545
 MODEL_INPUT_SCHEMA = "target-adjacent-window-v1"
 SPLIT_PATTERN = re.compile(r"[。！？；…]+[”’」』）)]*|\n+")
