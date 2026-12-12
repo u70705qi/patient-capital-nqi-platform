@@ -1,9 +1,14 @@
 [theme]
 base = "light"
-primaryColor = "#0F2A4A"
-backgroundColor = "#F4F6F9"
-secondaryBackgroundColor = "#EDF2F7"
-textColor = "#0F172A"
+primaryColor = "#0D6E5B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F7F8"
+textColor = "#0F2A36"
+dataframeHeaderBackgroundColor = "#F2F6F7"
+borderColor = "#D5E1E5"
+showWidgetBorder = true
+baseRadius = "medium"
+buttonRadius = "medium"
 font = "sans serif"
 
 [browser]
